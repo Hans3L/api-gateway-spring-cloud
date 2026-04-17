@@ -1,0 +1,16 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+          - id: service1
+            uri: http://localhost:8015
+            predicates:
+              - Path=/mitocode/api/v1/**
+              - Method=GET, POST
+              - Header=X-Client-Instance, 1
+              #- Path=/mitocode/api/v1/shipment/delivery-person/**
+              #- Method=GET
+            #filters:
+            #  - StripPrefix=1

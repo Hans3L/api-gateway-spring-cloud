@@ -1,0 +1,8 @@
+server:
+    port: 50412
+spring:
+  application:
+    name: api-gateway
+  profiles:
+    active: case1
+
