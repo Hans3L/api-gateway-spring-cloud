@@ -5,11 +5,17 @@ spring:
         webflux:
           routes:
           - id: service1
-            uri: http://localhost:8015
+            uri: http://api-shipment-platform-native-oracle:8015
             predicates:
               - Path=/mitocode/api/v1/**
-              - Method=GET, POST
+              - Method=POST
               - Header=X-Client-Instance, 1
+          - id: service2
+            uri: http://api-shipment-platform-native-oracle-2:8016
+            predicates:
+              - Path=/mitocode/api/v1/**
+              - Method=GET
+              - Header=X-Client-Instance, 2
               #- Path=/mitocode/api/v1/shipment/delivery-person/**
               #- Method=GET
             #filters:
