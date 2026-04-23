@@ -15,13 +15,13 @@ import java.util.UUID;
 @Component
 public class RequestFilter implements GlobalFilter, Ordered {
 
-    public static final String X_REQUEST_ID = "X-Request-ID";
+    public static final String X_APIGATEWAY_ID = "X-apigateway-ID";
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         ServerHttpRequest request = exchange.getRequest()
                 .mutate()
-                .header(X_REQUEST_ID, UUID.randomUUID().toString())
+                .header(X_APIGATEWAY_ID, UUID.randomUUID().toString())
                 .build();
         ServerWebExchange newExchange = exchange.mutate()
                 .request(request)
