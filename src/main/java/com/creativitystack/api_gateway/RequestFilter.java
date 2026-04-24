@@ -19,9 +19,11 @@ public class RequestFilter implements GlobalFilter, Ordered {
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
+        String  uuid = UUID.randomUUID().toString();
+        log.info("Ejecutando RequestFilter - Agregando header: {}={}", X_APIGATEWAY_ID, uuid);
         ServerHttpRequest request = exchange.getRequest()
                 .mutate()
-                .header(X_APIGATEWAY_ID, UUID.randomUUID().toString())
+                .header(X_APIGATEWAY_ID, uuid)
                 .build();
         ServerWebExchange newExchange = exchange.mutate()
                 .request(request)
