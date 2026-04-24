@@ -11,9 +11,9 @@ services:
     container_name: api-gateway
     ports:
       - "50412:50412"
-    environment:
-      - SPRING_PROFILES_ACTIVE=case1
-      - java_options=-Dspring.config.name=application-case1
+    #environment:
+      #- SPRING_PROFILES_ACTIVE=case1
+      #- java_options=-Dspring.config.name=application-case1
 #    depends_on:
 #      - service1
     networks:
