@@ -11,6 +11,7 @@ spring:
       server:
         webflux:
           routes:
+            # path sobreescrito http://localhost:50412/creativitystack/api/v2/shipment/delivery-person
             - id: service1
               #uri: http://api-shipment-platform-native-oracle-2:8016
               uri: lb://api-shipment-microservice
